@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.A.P. — Game Development Intelligence</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#090d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#edf3ff;--muted:#91a2bd;--accent:#76a8ff;--ok:#54d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#20345a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;border-bottom:1px solid var(--line);background:#0b1220d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:850;letter-spacing:.16em;font-size:21px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;font-weight:600}
+.status{font-size:12px;color:var(--ok);border:1px solid #245944;padding:6px 10px;border-radius:99px}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#182945,#111a2b 60%,#211d42);display:flex;justify-content:space-between;gap:20px;align-items:center}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:8px 0 12px}.eyebrow{color:#a9c5ff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}.sub{color:var(--muted);max-width:650px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid #3a5277;background:#172944;color:#cfe0ff;border-radius:99px;padding:5px 10px;font-size:12px}
+.heroMark{width:118px;height:118px;border-radius:28px;border:1px solid #5676ad;background:linear-gradient(145deg,#294a7d,#171d3d);display:grid;place-items:center;font-size:46px;box-shadow:0 18px 50px #0005;flex-shrink:0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.card h2{font-size:17px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.field{margin-top:16px}label{display:block;color:#c8d5ea;font-size:13px;margin-bottom:7px}input,textarea,select{width:100%;background:#0b1322;border:1px solid #30415e;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:104px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px}.primary{background:linear-gradient(110deg,#6c9dff,#9b83f4);color:#081225}.secondary{background:#22334e;color:#dce8ff;border:1px solid #3a5277}.ghost{background:transparent;color:#b9c9e3;border:1px solid var(--line)}
+.module{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #22314a}.module:last-child{border:0}.ico{width:36px;height:36px;border-radius:10px;background:#223452;display:grid;place-items:center;flex-shrink:0}.module b{display:block;font-size:13px}.module span{font-size:12px;color:var(--muted)}
+.output{margin-top:16px;border:1px dashed #3b5277;border-radius:12px;padding:14px;background:#0b1424;white-space:pre-wrap;color:#d9e5f8;font-size:13px;min-height:72px}
+.note{font-size:12px;color:#93a7c5;margin-top:12px}.footer{color:#71839e;text-align:center;font-size:11px;padding:24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px}.heroMark{width:76px;height:76px;font-size:32px}.row{grid-template-columns:1fr}header{padding:14px 20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">M.A.P.<small>GAME DEVELOPMENT INTELLIGENCE</small></div><div class="status">● PROTÓTIPO ATIVO</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Seu laboratório criativo</div><h1>Transforme ideias em<br> mundos jogáveis.</h1><div class="sub">Pesquise referências, planeje personagens e ambientes e prepare conceitos para jogos 2D e 3D em um só lugar.</div><div class="chips"><span class="chip">2D + 3D</span><span class="chip">Pesquisa visual</span><span class="chip">Conceitos com IA</span><span class="chip">Autonomia supervisionada</span></div></div><div class="heroMark">✦</div></section>
+<div class="grid">
+<section class="card"><h2>Central de pesquisa e criação</h2><div class="muted">Descreva o que você quer desenvolver. O M.A.P. prepara buscas e um briefing visual.</div>
+<div class="field"><label for="idea">O que vamos criar?</label><textarea id="idea" placeholder="Ex.: personagem de judô 3D, uniforme branco, faixa preta, aparência estilizada e animação de agarrão..."></textarea></div>
+<div class="row"><div class="field"><label for="format">Formato</label><select id="format"><option>2D</option><option>3D</option><option>2D e 3D</option></select></div><div class="field"><label for="kind">Tipo de referência</label><select id="kind"><option>Personagem</option><option>Cenário / ambiente</option><option>Animação</option><option>Interface / HUD</option><option>Objeto / item</option><option>Estilo visual geral</option></select></div></div>
+<div class="field"><label for="style">Estilo desejado (opcional)</label><input id="style" placeholder="Ex.: realista, cartoon, anime, low-poly, estilizado..."></div>
+<div class="buttons"><button class="primary" onclick="makeBrief()">✦ Preparar pesquisa</button><button class="secondary" onclick="searchImages('google')">⌕ Pesquisar imagens</button><button class="secondary" onclick="searchImages('bing')">⌕ Bing Imagens</button><button class="ghost" onclick="copyBrief()">Copiar briefing</button></div>
+<div class="output" id="result">Seu briefing e suas palavras-chave aparecerão aqui.</div><div class="note">A pesquisa abre um serviço externo em outra página. Esta versão não coleta nem salva imagens automaticamente.</div></section>
+<aside class="card"><h2>Módulos do M.A.P.</h2><div class="muted">Estrutura planejada para a evolução do assistente.</div>
+<div class="module"><div class="ico">⌕</div><div><b>Research AI</b><span>Palavras-chave e busca de referências visuais.</span></div></div>
+<div class="module"><div class="ico">◉</div><div><b>Vision AI</b><span>Análise de imagens enviadas pelo usuário.</span></div></div>
+<div class="module"><div class="ico">✧</div><div><b>Concept AI</b><span>Criação de conceitos e prompts originais.</span></div></div>
+<div class="module"><div class="ico">▧</div><div><b>2D Studio</b><span>Sprites, animações, tiles e interfaces.</span></div></div>
+<div class="module"><div class="ico">⬡</div><div><b>3D Studio</b><span>Modelos, materiais, rigging e ambientes.</span></div></div>
+<div class="module"><div class="ico">◫</div><div><b>Project Manager</b><span>Briefings, tarefas e organização de projeto.</span></div></div></aside></div>
+<section class="card" style="margin-top:18px"><h2>Fluxo de trabalho</h2><div class="muted">A autonomia é alta, mas alterações em projetos e arquivos exigem sua aprovação.</div><div class="row" style="margin-top:16px"><div><b>01 · Pesquisar</b><div class="muted">Encontrar referências e termos relevantes.</div></div><div><b>02 · Analisar</b><div class="muted">Identificar formas, cores, proporções e estilo.</div></div><div><b>03 · Criar</b><div class="muted">Preparar conceito, prompt e especificações.</div></div><div><b>04 · Entregar</b><div class="muted">Organizar materiais e solicitar aprovação.</div></div></div></section>
+<div class="footer">M.A.P. · Protótipo inicial · Nenhuma chave de API é necessária para esta demonstração.</div>
+</main>
+<script>
+let lastBrief='';
+function makeBrief(){const idea=document.getElementById('idea').value.trim(),format=document.getElementById('format').value,kind=document.getElementById('kind').value,style=document.getElementById('style').value.trim();if(!idea){document.getElementById('result').textContent='Escreva uma descrição para preparar a pesquisa.';return}const terms=[idea,kind,format,style,'game art reference concept design'].filter(Boolean).join(' ');lastBrief='MISSÃO M.A.P.\nObjetivo: '+idea+'\nFormato: '+format+'\nCategoria: '+kind+'\nEstilo: '+(style||'A definir')+'\n\nANÁLISE SOLICITADA\n1. Pesquisar referências de silhueta, proporção, materiais, paleta de cores e iluminação.\n2. Separar referências de inspiração de elementos que precisam ser originais.\n3. Preparar um conceito visual consistente.\n4. Para 2D: especificar vista, resolução, poses e frames de animação.\n5. Para 3D: especificar topologia, materiais, rigging, escala e animações.\n6. Apresentar recomendações antes de alterar qualquer projeto.\n\nPALAVRAS-CHAVE DE PESQUISA\n'+terms;document.getElementById('result').textContent=lastBrief}
+function searchImages(engine){if(!document.getElementById('idea').value.trim()){document.getElementById('result').textContent='Descreva primeiro o que deseja pesquisar.';return}if(!lastBrief)makeBrief();const q=encodeURIComponent(document.getElementById('idea').value+' '+document.getElementById('kind').value+' '+document.getElementById('format').value+' game art reference');const url=engine==='bing'?'https://www.bing.com/images/search?q='+q:'https://www.google.com/search?tbm=isch&q='+q;window.open(url,'_blank','noopener')}
+function copyBrief(){if(!lastBrief)makeBrief();if(!lastBrief)return;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(lastBrief).then(()=>document.getElementById('result').textContent=lastBrief+'\n\n[Briefing copiado.]').catch(()=>fallbackCopy())}else fallbackCopy()}
+function fallbackCopy(){const t=document.createElement('textarea');t.value=lastBrief;document.body.appendChild(t);t.select();try{document.execCommand('copy');document.getElementById('result').textContent=lastBrief+'\n\n[Briefing copiado.]'}catch(e){document.getElementById('result').textContent=lastBrief+'\n\nSelecione e copie o briefing manualmente.'}t.remove()}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
