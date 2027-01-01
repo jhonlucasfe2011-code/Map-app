@@ -1,0 +1,11 @@
+{
+  "name": "M.A.P. — Game Development Intelligence",
+  "short_name": "M.A.P.",
+  "description": "Assistente de pesquisa e planejamento visual para jogos 2D e 3D.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
